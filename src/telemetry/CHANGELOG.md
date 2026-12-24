@@ -99,6 +99,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     before installation.
   - Fixed the `*.rpm` cleanup, which never matched, and quoted `$pkg_file`.
 
+### Added
+- Optional `ufm_configuration.max_scrape_size` in `telemetry_config.yml` sets a
+  per-target response size limit on the UFM `VMServiceScrape`
+  (`spec.endpoints[].max_scrape_size`). A large InfiniBand fabric can return
+  more than the shared vmagent limit (`promscrape.maxScrapeSize`, 16MB) in one
+  response, and vmagent drops the scrape when it does. The key is empty by
+  default, which leaves the shared limit in force for UFM and every other job;
+  set it with units, for example `64MiB`.
+
 ### Changed
 - iDRAC telemetry deployment (`deploy_idrac_telemetry` defaults,
   `telemetry_packages.yml`, sample catalogs) now uses tag `1.4` for

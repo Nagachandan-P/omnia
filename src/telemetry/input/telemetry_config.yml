@@ -516,6 +516,16 @@ ufm_configuration:
   # Default: "15s"
   scrape_timeout: "15s"
 
+  # Per-target response size limit for the UFM metrics scrape.
+  # Applies only to the UFM job; every other scrape job keeps the shared
+  # vmagent limit (promscrape.maxScrapeSize, 16MB).
+  # Set this when the UFM Prometheus exporter returns more than that in one
+  # response: a large InfiniBand fabric can exceed 16MB of per-port counters,
+  # and vmagent drops the scrape when it does.
+  # Accepted values: a size with units, e.g. "64MiB", "32MB", "1GiB"
+  # Default: "" (empty — fall back to the shared vmagent limit)
+  max_scrape_size: ""
+
   # TLS mode for connecting to UFM Prometheus endpoint
   # Accepted values: "self_signed", "ca_signed"
   # - self_signed: Skip TLS verification (insecure_skip_verify=true)

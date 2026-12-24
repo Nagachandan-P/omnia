@@ -514,6 +514,12 @@
           "default": "15s",
           "description": "Prometheus scrape timeout (must be <= scrape_interval)."
         },
+        "max_scrape_size": {
+          "type": "string",
+          "pattern": "^$|^[0-9]+(\\.[0-9]+)?(B|KB|MB|GB|TB|KiB|MiB|GiB|TiB)$",
+          "default": "",
+          "description": "Per-target response size limit for the UFM metrics scrape, as spec.endpoints[].max_scrape_size on the UFM VMServiceScrape. Leave empty to use the shared vmagent promscrape.maxScrapeSize limit. Size units are required, for example 64MiB."
+        },
         "tls_mode": {
           "type": "string",
           "enum": ["self_signed", "ca_signed"],

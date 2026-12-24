@@ -328,6 +328,29 @@ UT_TEST_CASE_IDS = {
             254: "test_no_entries_after_header_raises_valueerror",
         },
     ),
+    # A key must equal the pytest node id below "ut/" with any parametrize
+    # bracket stripped, because that is what conftest._ut_test_node_key builds.
+    # Class-based tests therefore carry their class name, and one parametrized
+    # test maps to one ID however many cases it expands to.
+    # Starts at 265: TEL_UT_255-264 belong to the Kafka export work on PR #6312,
+    # which is not merged yet. Leaving the gap keeps both sets unique.
+    **_module_cases(
+        "test_ufm_max_scrape_size.py",
+        {
+            265: "TestUfmMaxScrapeSizeRendering::test_absent_when_not_configured",
+            266: "TestUfmMaxScrapeSizeRendering::test_absent_when_empty_string",
+            267: "TestUfmMaxScrapeSizeRendering::test_absent_when_only_whitespace",
+            268: "TestUfmMaxScrapeSizeRendering::test_present_when_configured",
+            269: "TestUfmMaxScrapeSizeRendering::test_surrounding_whitespace_is_trimmed",
+            270: "TestOtherJobsUnchanged::test_vast_never_gets_max_scrape_size",
+            271: "TestOtherJobsUnchanged::test_only_ufm_endpoint_changes",
+            272: "TestOtherJobsUnchanged::test_shared_vmagent_limit_is_untouched",
+            273: "TestMaxScrapeSizeContract::test_schema_declares_the_key_as_optional",
+            274: "TestMaxScrapeSizeContract::test_input_file_ships_the_key_empty",
+            275: "TestMaxScrapeSizeContract::test_schema_accepts_valid_sizes",
+            276: "TestMaxScrapeSizeContract::test_schema_rejects_sizes_without_valid_units",
+        },
+    ),
 }
 
 if len(set(UT_TEST_CASE_IDS.values())) != len(UT_TEST_CASE_IDS):
